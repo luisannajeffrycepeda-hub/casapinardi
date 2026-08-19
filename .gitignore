@@ -11,9 +11,6 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
-# Database
-backend/database/
-
 # IDE
 .vscode/
 .idea/
@@ -24,6 +21,3 @@ backend/database/
 # OS
 .DS_Store
 Thumbs.db
-
-# Build
-frontend/dist/
