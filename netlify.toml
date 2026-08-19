@@ -14,3 +14,7 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# FaunaDB integration
+[dev]
+  command = "npm run dev"

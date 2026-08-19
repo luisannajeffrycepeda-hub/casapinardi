@@ -1,9 +1,8 @@
-const { Pool } = require('pg')
+const faunadb = require('faunadb')
 
-// PostgreSQL connection
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false }
+const q = faunadb.query
+const client = new faunadb.Client({
+  secret: process.env.FAUNA_SECRET
 })
 
 exports.handler = async (event, context) => {
@@ -15,20 +14,21 @@ exports.handler = async (event, context) => {
     }
 
     if (event.httpMethod === 'OPTIONS') {
-      return {
-        statusCode: 200,
-        headers,
-        body: ''
-      }
+      return { statusCode: 200, headers, body: '' }
     }
 
     // GET backup
     if (event.httpMethod === 'GET') {
-      const destinatarios = await pool.query('SELECT * FROM destinatarios')
+      const result = await client.query(
+        q.Map(
+          q.Paginate(q.Match(q.Index('all_destinatarios')), { size: 1000 }),
+          q.Lambda('ref', q.Get(q.Var('ref')))
+        )
+      )
       
       const backupData = {
         timestamp: new Date().toISOString(),
-        destinatarios: destinatarios.rows
+        destinatarios: result.data.map(d => d.data)
       }
       
       return {
@@ -65,36 +65,24 @@ exports.handler = async (event, context) => {
       }
       
       // Clear existing data
-      await pool.query('DELETE FROM destinatarios')
+      const existing = await client.query(
+        q.Map(
+          q.Paginate(q.Match(q.Index('all_destinatarios')), { size: 1000 }),
+          q.Lambda('ref', q.Delete(q.Var('ref')))
+        )
+      )
       
       // Restore data
       for (const destinatario of backupData.destinatarios) {
-        const query = `
-          INSERT INTO destinatarios (
-            id, codigo, nombre, apellido, apodo, fechaNacimiento, foto,
-            nivelAcademico, estudiandoActualmente, sabeLeerEscribir,
-            nacionalidad, nacionalidadOtra, idiomaNatal, idiomaNatalOtro,
-            procedencia, direccionActual, telefono, familiaTutor, familiaTutorOtro,
-            salud, condicionRiesgo, religion, religionOtra, sacramentos,
-            estado, fechaIngreso, notaIngreso, tieneFamiliaCentro, nombresRelacion,
-            createdAt, updatedAt
-          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31)
-        `
-        
-        const params = [
-          destinatario.id, destinatario.codigo, destinatario.nombre, destinatario.apellido, 
-          destinatario.apodo, destinatario.fechaNacimiento, destinatario.foto,
-          destinatario.nivelAcademico, destinatario.estudiandoActualmente, destinatario.sabeLeerEscribir,
-          destinatario.nacionalidad, destinatario.nacionalidadOtra, destinatario.idiomaNatal, 
-          destinatario.idiomaNatalOtro, destinatario.procedencia, destinatario.direccionActual, 
-          destinatario.telefono, destinatario.familiaTutor, destinatario.familiaTutorOtro,
-          destinatario.salud, destinatario.condicionRiesgo, destinatario.religion, 
-          destinatario.religionOtra, destinatario.sacramentos, destinatario.estado, 
-          destinatario.fechaIngreso, destinatario.notaIngreso, destinatario.tieneFamiliaCentro, 
-          destinatario.nombresRelacion, destinatario.createdAt, destinatario.updatedAt
-        ]
-        
-        await pool.query(query, params)
+        await client.query(
+          q.Create(q.Collection('destinatarios'), {
+            data: {
+              ...destinatario,
+              createdAt: destinatario.createdAt || new Date().toISOString(),
+              updatedAt: new Date().toISOString()
+            }
+          })
+        )
       }
       
       return {

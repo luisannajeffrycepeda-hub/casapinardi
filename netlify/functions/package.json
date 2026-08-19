@@ -4,6 +4,6 @@
   "description": "Netlify functions for Casa Pinardi",
   "main": "index.js",
   "dependencies": {
-    "pg": "^8.11.3"
+    "faunadb": "^4.8.0"
   }
 }
