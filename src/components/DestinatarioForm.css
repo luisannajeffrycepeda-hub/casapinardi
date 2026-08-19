@@ -1,0 +1,146 @@
+.destinatario-form {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.destinatario-form h1 {
+  color: #667eea;
+  margin-bottom: 30px;
+}
+
+.destinatario-form .form-section {
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.destinatario-form .form-section h3 {
+  color: #667eea;
+  margin-bottom: 20px;
+  font-size: 18px;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 10px;
+}
+
+.destinatario-form .form-group {
+  margin-bottom: 20px;
+}
+
+.destinatario-form .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #555;
+}
+
+.destinatario-form .form-group input,
+.destinatario-form .form-group select,
+.destinatario-form .form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.destinatario-form .form-group input:focus,
+.destinatario-form .form-group select:focus,
+.destinatario-form .form-group textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.destinatario-form .photo-upload {
+  border: 2px dashed #667eea;
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.3s;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.destinatario-form .photo-upload:hover {
+  background: #f0f0ff;
+}
+
+.destinatario-form .photo-upload.has-photo {
+  border-style: solid;
+  padding: 0;
+  overflow: hidden;
+}
+
+.destinatario-form .photo-upload img {
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+}
+
+.destinatario-form .checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.destinatario-form .checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.destinatario-form .checkbox-item input[type="checkbox"] {
+  width: auto;
+}
+
+.destinatario-form .btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.registro-fotografico h1 {
+  color: #667eea;
+  margin-bottom: 20px;
+}
+
+.registro-fotografico .filter-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.registro-fotografico .filter-bar button {
+  padding: 8px 16px;
+  border: 1px solid #667eea;
+  background: white;
+  color: #667eea;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.registro-fotografico .filter-bar button:hover,
+.registro-fotografico .filter-bar button.active {
+  background: #667eea;
+  color: white;
+}
+
+.registro-fotografico .search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.registro-fotografico .search-bar input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}

@@ -11,7 +11,7 @@ Sistema completo de gestión para la casa de acogida "Casa Pinardi" para el cont
 - **📄 Exportación PDF**: Generación de fichas individuales en formato PDF con el diseño oficial
 - **🔐 Autenticación**: Sistema de login seguro con credenciales de administrador
 - **💾 Backup**: Sistema de backup y restauración de la base de datos
-- **☁️ Despliegue en la nube**: Configurado para despliegue en Render con PostgreSQL
+- **☁️ Despliegue en Netlify**: Configurado para despliegue en Netlify con Supabase
 
 ## 🔐 Credenciales de Acceso
 
@@ -22,68 +22,45 @@ Sistema completo de gestión para la casa de acogida "Casa Pinardi" para el cont
 
 - Node.js (v24.19.0 o superior)
 - npm (incluido con Node.js)
-- PostgreSQL (para desarrollo local) O usar Render para despliegue en la nube
+- Cuenta en Supabase (gratuito)
 
-## 🛠️ Instalación
+## 🛠️ Instalación y Despliegue
 
-### Opción 1: Desarrollo Local con PostgreSQL
+### Despliegue en Netlify (Recomendado)
 
-1. **Instalar Node.js** (si no está instalado):
-   ```bash
-   winget install OpenJS.NodeJS.LTS
-   ```
+Sigue la guía completa en [DESPLIEGUE_NETLIFY.md](DESPLIEGUE_NETLIFY.md) para desplegar la aplicación en Netlify con Supabase como base de datos.
 
-2. **Instalar PostgreSQL** (si no está instalado):
-   - Descarga desde [postgresql.org](https://postgresql.org/download)
-   - O usa Docker: `docker run --name casa-pinardi-db -e POSTGRES_PASSWORD=casapinardi -p 5432:5432 -d postgres`
-
-3. **Navegar al directorio del proyecto**:
-   ```bash
-   cd "C:\Users\ceped\OneDrive\Desktop\Casa Pinardi ACTUALIZACIÓN"
-   ```
-
-4. **Instalar dependencias del backend**:
-   ```bash
-   cd backend
-   npm install
-   ```
-
-5. **Configurar base de datos local**:
-   - Crea una base de datos PostgreSQL llamada `casapinardi`
-   - Configura la variable de entorno en `backend/.env`:
-     ```
-     DATABASE_URL=postgresql://usuario:password@localhost:5432/casapinardi
-     ```
-
-6. **Instalar dependencias del frontend**:
-   ```bash
-   cd ../frontend
-   npm install
-   ```
-
-7. **Construir el frontend**:
-   ```bash
-   npm run build
-   ```
-
-### Opción 2: Despliegue en Render (Recomendado)
-
-Sigue la guía completa en [DESPLIEGUE_RENDER.md](DESPLIEGUE_RENDER.md) para desplegar la aplicación en la nube con PostgreSQL gratuito.
-
-## 🚀 Ejecución
+**Resumen rápido:**
+1. Crea proyecto en Supabase
+2. Ejecuta el script SQL para crear la tabla
+3. Conecta tu repositorio de GitHub a Netlify
+4. Configura la variable `DATABASE_URL`
+5. ¡Despliega!
 
 ### Desarrollo Local
 
-```bash
-cd backend
-node server.js
-```
+1. **Instalar dependencias:**
+   ```bash
+   npm install
+   ```
 
-El servidor se iniciará en `http://localhost:3000`
+2. **Configurar base de datos:**
+   - Crea proyecto en Supabase
+   - Configura la variable de entorno `DATABASE_URL`
 
-### En la Nube (Render)
+3. **Ejecutar en desarrollo:**
+   ```bash
+   npm run dev
+   ```
 
-Sigue las instrucciones en [DESPLIEGUE_RENDER.md](DESPLIEGUE_RENDER.md) para desplegar y acceder a tu aplicación en la nube.
+## 🚀 Arquitectura
+
+El proyecto usa una arquitectura JAMstack optimizada para Netlify:
+
+- **Frontend:** React + Vite
+- **Backend:** Netlify Functions (serverless)
+- **Base de datos:** Supabase (PostgreSQL)
+- **Hosting:** Netlify
 
 ## 📁 Estructura del Proyecto
 

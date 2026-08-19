@@ -21,3 +21,9 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Build
+dist/
+
+# Netlify
+.netlify/
